@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-консультант по таргетированной рекламе</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <div class="header__brand">
+      <div class="logo">🎯</div>
+      <div>
+        <h1>Target AI</h1>
+        <p>Консультант по таргетированной рекламе</p>
+      </div>
+    </div>
+    <div class="header__badge">на базе AI-логики</div>
+  </header>
+
+  <main class="layout">
+
+    <!-- LEFT: FORM -->
+    <section class="card form-card">
+      <h2>Расскажите о вашем проекте</h2>
+      <p class="hint">Заполните поля — консультант подберёт аудиторию, площадки и бюджет.</p>
+
+      <form id="consultForm" class="form">
+
+        <label class="field">
+          <span>Ниша / товар или услуга</span>
+          <input type="text" id="niche" placeholder="Например: маникюр, доставка еды, курсы английского" required>
+        </label>
+
+        <label class="field">
+          <span>Город / регион</span>
+          <input type="text" id="city" placeholder="Например: Бишкек" required>
+        </label>
+
+        <label class="field">
+          <span>Месячный бюджет на рекламу ($)</span>
+          <input type="number" id="budget" min="10" placeholder="Например: 200" required>
+        </label>
+
+        <label class="field">
+          <span>Главная цель кампании</span>
+          <select id="goal">
+            <option value="leads">Заявки / лиды</option>
+            <option value="sales">Продажи в интернет-магазине</option>
+            <option value="subs">Подписчики / охват сообщества</option>
+            <option value="calls">Звонки / визиты в офлайн-точку</option>
+            <option value="app">Установки приложения</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Возраст целевой аудитории</span>
+          <div class="range-row">
+            <input type="number" id="ageMin" value="18" min="13" max="65">
+            <span>—</span>
+            <input type="number" id="ageMax" value="45" min="13" max="65">
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Есть ли уже сайт / соцсети?</span>
+          <select id="presence">
+            <option value="none">Ничего нет, начинаем с нуля</option>
+            <option value="social">Есть соцсети, нет сайта</option>
+            <option value="site">Есть сайт, соцсети слабые</option>
+            <option value="both">Есть и то, и другое</option>
+          </select>
+        </label>
+
+        <button type="submit" class="btn-primary">Получить рекомендацию</button>
+      </form>
+    </section>
+
+    <!-- RIGHT: RESULT -->
+    <section class="card result-card" id="resultCard">
+      <div class="placeholder" id="placeholder">
+        <div class="placeholder__icon">🤖</div>
+        <p>Заполните форму слева — здесь появится персональная стратегия таргетинга: площадки, аудитория, бюджет и рекомендации по объявлениям.</p>
+      </div>
+
+      <div class="result" id="resultContent" hidden>
+        <div class="result__head">
+          <h2 id="resultTitle">Стратегия для вашего проекта</h2>
+          <span class="tag" id="resultGoalTag"></span>
+        </div>
+
+        <div class="result__section">
+          <h3>📍 Рекомендуемые площадки</h3>
+          <div id="platforms" class="chips"></div>
+        </div>
+
+        <div class="result__section">
+          <h3>👥 Портрет аудитории</h3>
+          <ul id="audience" class="audience-list"></ul>
+        </div>
+
+        <div class="result__section">
+          <h3>🏷️ Интересы и ключевые слова для таргетинга</h3>
+          <div id="interests" class="chips chips--interests"></div>
+        </div>
+
+        <div class="result__section">
+          <h3>💰 Распределение бюджета</h3>
+          <div id="budgetSplit" class="budget-split"></div>
+        </div>
+
+        <div class="result__section">
+          <h3>✍️ Советы по креативам и объявлениям</h3>
+          <ul id="creativeTips" class="tips-list"></ul>
+        </div>
+
+        <div class="result__section">
+          <h3>📈 KPI, на которые стоит смотреть</h3>
+          <div id="kpis" class="chips chips--kpi"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CHAT WITH CONSULTANT -->
+  <section class="card chat-card">
+    <h2>💬 Спросите консультанта</h2>
+    <p class="hint">Задайте вопрос о таргете, бюджете, аудитории или площадках — например «какой бюджет для Instagram» или «как снизить цену клика».</p>
+
+    <div class="chat" id="chat">
+      <div class="chat__messages" id="chatMessages">
+        <div class="msg msg--bot">
+          Привет! Я AI-консультант по таргетированной рекламе. Заполните форму слева для полной стратегии, или задайте мне вопрос прямо здесь 👋
+        </div>
+      </div>
+      <form id="chatForm" class="chat__form">
+        <input type="text" id="chatInput" placeholder="Например: как выбрать интересы для аудитории?" autocomplete="off">
+        <button type="submit">Спросить</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Демо-инструмент. Рекомендации строятся на правилах и практиках таргетированной рекламы и не заменяют консультацию со специалистом по вашему рынку.
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
